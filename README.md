@@ -66,7 +66,30 @@ set NUKE_PATH=D:\software_dev\ark_nuke
 
 将 GitHub 仓库克隆到 `third_party/<仓库名>/` 后重启 Nuke 即可；`init.py` 会自动 `pluginAddPath`。详见 `third_party/README.md`。
 
-当前已纳入：`third_party/NukeSurvivalToolkit`（完整工具包；勿与 `gizmos`/`python` 下旧副本混放）。
+当前已纳入：`third_party/NukeSurvivalToolkit`（完整工具包；勿与 `gizmos`/`python` 下旧副本混放）、`third_party/HDRI-Template-Loader`（Pramod Gurugari 的 HDRI 模板；入口 **Ark → HDRI Template Loader**）、`third_party/mmColorTarget`（Marco Meyer v3.1，供该模板实例化）。
+
+### HDRI Template Loader（2026-12-02）
+
+来源：<https://github.com/pramodgurugari/HDRI-Template-Loader>（由 `HDRI-Template-Loader-main.zip` 并入）。
+
+- 目录 `third_party/HDRI-Template-Loader/`，`init.py` 自动 `pluginAddPath`。
+- 上游把 `PySide2` 对话框写进 `~/.nuke/menu.py`，并把 `HDRI_Template.nk` 放到 `~/.nuke`，顶栏菜单是 `ProTools`。这里改为 `qt_compat`（Nuke 16 用 PySide6），模板读包内 nk，入口是 **Ark → HDRI Template Loader**，并同步到 **Nodes → Ark** 以便 Tab 搜索。`ProTools` 默认关闭。
+- 模板中的 `mmColorTarget` 使用 `third_party/mmColorTarget/` 里的 gizmo 和 `mmColorTarget_colorspace_transforms.json`。两者都在插件路径的同一层，gizmo 按文件名查找 json。粘贴后会再写一次 json 旋钮，让 knobChanged 把色彩空间列表填上。本机没有该 gizmo 时，这个节点仍换成同名直通 Group。
+- `HDR_PREPPER` 里的 Write 保存的是旧 OCIO 显示名 `ACES`。Nuke 16 默认配置没有这个 display，粘贴会失败。加载时若当前配置没有 `ACES`，会改成该 Write 的默认 display/view；节点仍是 raw EXR。
+
+本机 Nuke 16.0v7 验证：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" -t D:\software_dev\ark_nuke\tests\probe_hdri_template_loader.py
+```
+
+需要本工具包已在插件路径上（`install_nuke.cmd`，或仅设置 `NUKE_PATH`）。成功时输出以 `HDRI_PROBE_OK` 结尾。GUI 下菜单和对话框另跑：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" D:\software_dev\ark_nuke\tests\probe_hdri_template_loader_gui.py
+```
+
+成功时输出以 `HDRI_GUI_OK` 结尾，进程会自己退出。
 
 ## 从 nuke_plugins 导入（2026-11-01，再同步）
 

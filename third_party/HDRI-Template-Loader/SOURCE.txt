@@ -1,0 +1,10 @@
+source: https://github.com/pramodgurugari/HDRI-Template-Loader
+local_zip: HDRI-Template-Loader-main.zip
+author: Pramod Gurugari (PramodG)
+imported: 2026-12-02
+nuke_verified: 16.0v7
+notes:
+- menu.py replaced for ark_nuke. Upstream copy of the install text is How.to.install.HDRI.Template.Loader.txt
+- Qt via python/qt_compat.py (PySide6 then PySide2). ProTools menubar off (_REGISTER_PROTOOLS_MENU = False)
+- HDRI_Template.nk stays in this folder; loader does not read ~/.nuke/HDRI_Template.nk when this file exists
+- mmColorTarget (Marco Meyer v3.1) is referenced by the template and is not in the upstream zip

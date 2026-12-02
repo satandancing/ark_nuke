@@ -34,6 +34,8 @@ for _sub in _PYTHON_PLUGIN_SUBPATHS:
 # ---------------------------------------------------------------------------
 # third_party/: one GitHub repo per subdirectory (see third_party/README.md)
 # Also mounts the third_party root so loose modules (e.g. dDot.py) import.
+# HDRI-Template-Loader pastes HDRI_Template.nk. mmColorTarget.gizmo and its
+# colorspace json live in third_party/mmColorTarget so both are on pluginPath.
 # ---------------------------------------------------------------------------
 _THIRD_PARTY_ROOT = os.path.join(_ROOT.replace("/", os.sep), "third_party")
 _THIRD_PARTY_SUBDIRS = ("gizmos", "python", "icons", "nk_files", "images")

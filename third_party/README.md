@@ -23,6 +23,8 @@
 | Cryptomatte | `third_party/Cryptomatte/` | https://github.com/Psyop/Cryptomatte (`nuke/` @ `968d5e4`) | `pluginAddPath` 包目录（上游 nuke/ 扁平布局：gizmo + py + init/menu）；自带 `menu.py` → **Nodes** 工具栏 `Cryptomatte`（非 Nuke 顶栏）；Ark → Cryptomatte 镜像四项；`SOURCE.txt` 记录 commit | 无 Qt（纯 nuke API）；v1.4.0 |
 | Stamps | `third_party/Stamps-1.2.0/` | Adrian Pueyo / Alexey Kuchinski (Nukepedia) | `pluginAddPath` 包目录（`init.py` 再挂 `stamps/`）；自带 `Edit/Stamps` + `Nodes/Other/Stamps`（F8）；Ark → Stamps 镜像；`Nodes → Ark → Stamps` 供 Tab | 已改 `stamps.py`：优先 `qt_compat`（PySide6→2），QDialog 用 `_dialog_exec` 兼容 `exec`/`exec_` |
 | NukeSurvivalToolkit | `third_party/NukeSurvivalToolkit/` | https://github.com/CreativeLyons/NukeSurvivalToolkit_publicRelease | 既有完整包，自带 menu；**本轮未改动** | 自带 `h_Qt` 等 |
+| HDRI Template Loader | `third_party/HDRI-Template-Loader/` | https://github.com/pramodgurugari/HDRI-Template-Loader | `pluginAddPath` 包目录；上游顶栏 `ProTools` **已抑制**（`menu.py` 中 `_REGISTER_PROTOOLS_MENU=False`）；Ark → **HDRI Template Loader**，Nodes 工具栏同名；粘贴包内 `HDRI_Template.nk`。节点 `mmColorTarget` 使用同级的 `third_party/mmColorTarget/` | `qt_compat`（PySide6→PySide2）。Nuke 16.0v7 已用 `tests/probe_hdri_template_loader.py` 验证 |
+| mmColorTarget | `third_party/mmColorTarget/` | Marco Meyer v3.1（`mmColorTarget_v3.1.zip`） | `pluginAddPath` 包目录。`mmColorTarget.gizmo`、`mmColorTarget_colorspace_transforms.json`、`mmColorTarget.png` 放在同一层；gizmo 用 `pluginPath + 文件名` 找 json | 无 Qt。计算矩阵需要 NumPy（Nuke 16 自带） |
 
 ## Qt 统一绑定（2026-11-01 更新）
 
@@ -33,6 +35,7 @@
   from qt_compat import QtCore, QtGui, QtWidgets, Qt, is_pyside6, QT_API, dialog_exec
   ```
 - 本轮对 third_party 的最小改动：修补 `tabtabtab/tabtabtab_prefs_dialog.py`（原先硬编码 PySide6）；以及 `Stamps-1.2.0/stamps/stamps.py`（优先 `qt_compat`，QDialog `_dialog_exec`）。WrapItUp / tabtabtab 其余文件已自带回退。
+- `HDRI-Template-Loader`（2026-12-02）：上游 `menu.py` 硬编码 PySide2。加载器改走 `qt_compat`，对话框在点击时才 import Qt。
 - WrapItUp 自带 `menu.py` 补了 `import nuke`（原文件缺 import，在部分加载方式下会 NameError）。
 
 ## Loader 行为（`ark_nuke/init.py`）
@@ -47,6 +50,7 @@
 
 - **Extra**（WrapItUp）：`third_party/WrapItUp/menu.py` 中 `_REGISTER_EXTRA_MENU = False`。
 - **backpack**（dDot）：`third_party/dDot.py` 中 `_REGISTER_NUKE_MENUBAR_BACKPACK = False`（仅抑制 Nuke 主菜单栏；Nodes 工具栏仍有 backpack）。
+- **ProTools**（HDRI Template Loader）：`third_party/HDRI-Template-Loader/menu.py` 中 `_REGISTER_PROTOOLS_MENU = False`。入口是 Ark → HDRI Template Loader。
 - 功能入口统一在 **Ark** 菜单；将对应 flag 设为 `True` 可恢复顶栏项。
 
 ## English (short)

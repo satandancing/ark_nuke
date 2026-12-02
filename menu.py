@@ -247,6 +247,21 @@ cm.addCommand("Decryptomatte All", lambda: _crypto_call("decryptomatte_all"))
 cm.addCommand("Decryptomatte Selection", lambda: _crypto_call("decryptomatte_selected"))
 cm.addCommand("Encryptomatte", lambda: _crypto_call("encryptomatte_create_gizmo"))
 
+
+def _hdri_template_loader_run():
+    try:
+        import hdri_template_loader
+    except Exception as exc:
+        nuke.message("[Ark] HDRI Template Loader import failed: %s" % exc)
+        return
+    try:
+        hdri_template_loader.launch_hdri_loader()
+    except Exception as exc:
+        nuke.message("[Ark] HDRI Template Loader error: %s" % exc)
+
+
+m.addCommand("HDRI Template Loader", _hdri_template_loader_run)
+
 dd = m.addMenu("dDot")
 dd.addCommand("Import dDot module", _ddot_import)
 dd.addCommand("dDotParent", lambda: _ddot_call("dDotParent"))
@@ -447,6 +462,10 @@ _nodes_stamps.addCommand(
     "Refresh all Stamps",
     "import stamps; stamps.refreshStamps()",
 )
+_ark_toolbar.addCommand(
+    "HDRI Template Loader",
+    "import hdri_template_loader; hdri_template_loader.launch_hdri_loader()",
+)
 
 _nodes_edit = _ark_toolbar.addMenu("编辑")
 _nodes_tools = _ark_toolbar.addMenu("工具")
@@ -530,6 +549,6 @@ if os.path.isdir(_TOOLSETS_ROOT):
 _nk_summary = ", ".join("%s=%s" % (k, _nk_counts[k]) for k in sorted(_nk_counts)) or "none"
 _tab_total = len(_TAB_EDIT_COMMANDS) + 4 + len(_TAB_TOOLS_COMMANDS) + len(_TAB_ALIASES)
 print(
-    "[Ark] Nodes toolbar menu registered | gizmos=%s | toolsets=%s | nk_counts={%s} | tab_edit=%d"
+    "[Ark] Nodes toolbar menu registered | gizmos=%s | toolsets=%s | nk_counts={%s} | tab_edit=%d | hdri_template_loader=1"
     % (_GIZMO_ROOT, _TOOLSETS_ROOT, _nk_summary, _tab_total)
 )
