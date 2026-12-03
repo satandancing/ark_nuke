@@ -1,0 +1,26 @@
+name: Lighting Slap Comp Template
+author: Pramod Gurugari (Pramod.g)
+license: Apache-2.0 (LICENSE)
+local_dir: D:\111\Slap-Comp-Template-main
+imported: 2026-12-03
+nuke_script: 15.1 v2
+nuke_verified: 16.0v7
+files:
+- LGT_Slap_Comp_Template.nk
+- slap_comp_template.py
+- menu.py
+- README.md
+- Read Me.txt
+- LICENSE
+- SlapComp_Template.PNG
+- SlapComp_Template_Sample_Flow.PNG
+- layers_Flow.PNG
+- output_Flow.PNG
+- full_flow.jpg
+notes:
+- The two copies of LGT_Slap_Comp_Template.nk in the source tree were identical. One copy is kept.
+- Upstream menu used nuke.scriptOpen, which replaces the current script. ark_nuke pastes into the current script. Pro_Tools is off (_REGISTER_PROTOOLS_MENU = False).
+- Write nodes saved display ACES. Nuke 16's default OCIO config has no display by that name, so paste rewrites them to the current default display/view.
+- rm_AOV_Contactsheet v1.0 is third_party/aov_contactsheet/gizmos/rm_AOV_Contactsheet.gizmo. Missing plugin nodes become same-name pass-through Groups.
+- Demo gifs SlapComp_Template_Switch.gif and SlapComp_Template_Switch2.gif were not copied.
+- NUke_LGT_slap_comp/ is a duplicate of pro_Tools and was not copied.

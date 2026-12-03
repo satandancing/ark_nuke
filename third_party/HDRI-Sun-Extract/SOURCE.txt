@@ -1,0 +1,16 @@
+name: HDRI Sun Light Extract
+version: 1.0
+author: Pramod Gurugari (Pramod.g)
+nukepedia: https://www.nukepedia.com/gizmos/image/hdrisunextract
+local_dir: D:\111\HDRI-Sun-Extract-main
+imported: 2026-12-03
+nuke_verified: 16.0v7
+files:
+- HDRIsunExtract.gizmo
+- HDRIsunExtract.txt
+- README.md
+- Capture.JPG
+notes:
+- Gizmo class name is HDRIsunExtract (Nuke 15.1 v4 script). init.py pluginAddPath loads this folder.
+- Ark menu and Nodes toolbar both create the node. No extra top-level menu.
+- Demo media stops.gif and sun_extract.mp4 were not copied; upstream README already links the GitHub copies.

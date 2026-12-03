@@ -1,0 +1,18 @@
+name: Shadow MultiLight
+version: 1.0
+author: Pramod Gurugari (Pramod.g)
+license: Apache-2.0 (LICENSE)
+local_dir: D:\111\Shadow-MultiLight-main
+imported: 2026-12-03
+nuke_verified: 16.0v7
+files:
+- Shadow_MultiLight.gizmo
+- README.md
+- LICENSE
+- Shadow_ML_Node.JPG
+- Shadow_MultiLight.JPG
+notes:
+- Gizmo class name is Shadow_MultiLight (Nuke 15.1 v4 script).
+- Input 0 is the CG shadow AOV. Input 1 is the plate. Per-light mix knobs are multiLight01..09 and Constact.
+- Ark menu and Nodes toolbar create the node. Tab alias is Shadow_MultiLight.
+- Demo video shadow_multiLight.mp4 was not copied.

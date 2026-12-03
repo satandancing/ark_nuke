@@ -1,0 +1,19 @@
+name: rm_AOV_Contactsheet
+version: 1.1 (AOV_Contactsheet) and 1.0 (rm_AOV_Contactsheet)
+author: Ravi Motwani
+local_dir: D:\111\aov_contactsheet
+imported: 2026-12-03
+nuke_verified: 16.0v7
+files:
+- gizmos/AOV_Contactsheet.gizmo
+- gizmos/rm_AOV_Contactsheet.gizmo
+- gizmos/old_rm_AOV_Contactsheet.gizmo
+- python/aov_contactsheet/logic.py
+- init.py
+- menu.py
+- README.md
+- resources/thumbnail.jpg
+notes:
+- v1.1 node class is AOV_Contactsheet. Nodes/Other/AOVContactsheet and Ark create that node. Logic lives in python/aov_contactsheet.
+- Slap Comp was saved with class rm_AOV_Contactsheet and the v1.0 knobs (font_size_mult, transform_X_knob, chk_*). gizmos/rm_AOV_Contactsheet.gizmo is the v1.0 gizmo under that class name, copied from old_rm_AOV_Contactsheet.gizmo.
+- create_aov_contactsheet no longer calls group.end() a second time after it has already left the group.

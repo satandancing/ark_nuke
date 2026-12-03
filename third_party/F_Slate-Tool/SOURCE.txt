@@ -1,0 +1,18 @@
+name: F_Slate Tool
+version: 1.0
+author: Pramod Gurugari (Pramod.g)
+license: Apache-2.0 (LICENSE)
+local_dir: D:\111\F_Slate-Tool-main
+imported: 2026-12-03
+nuke_verified: 16.0v7
+files:
+- F_slate.gizmo
+- slate_Template_V001.txt
+- README.md
+- LICENSE
+- F_slate.jpg
+notes:
+- Gizmo class name is F_slate (Nuke 15.1 v4 script). init.py pluginAddPath loads this folder.
+- Ark menu and Nodes toolbar create the node. Tab alias is F_slate.
+- Demo video Video_260127191733.mp4 was not copied.
+- CompanyLogo is an empty Read until the user picks a logo. Default path is Company Name text.

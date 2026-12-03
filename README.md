@@ -66,7 +66,7 @@ set NUKE_PATH=D:\software_dev\ark_nuke
 
 将 GitHub 仓库克隆到 `third_party/<仓库名>/` 后重启 Nuke 即可；`init.py` 会自动 `pluginAddPath`。详见 `third_party/README.md`。
 
-当前已纳入：`third_party/NukeSurvivalToolkit`（完整工具包；勿与 `gizmos`/`python` 下旧副本混放）、`third_party/HDRI-Template-Loader`（Pramod Gurugari 的 HDRI 模板；入口 **Ark → HDRI Template Loader**）、`third_party/mmColorTarget`（Marco Meyer v3.1，供该模板实例化）。
+当前已纳入：`third_party/NukeSurvivalToolkit`（完整工具包；勿与 `gizmos`/`python` 下旧副本混放）、`third_party/HDRI-Template-Loader`（Pramod Gurugari 的 HDRI 模板；入口 **Ark → HDRI Template Loader**）、`third_party/mmColorTarget`（Marco Meyer v3.1，供该模板实例化）、`third_party/HDRI-Sun-Extract`（同一作者的 HDRI Sun Light Extract v1.0；入口 **Ark → HDRI Sun Extract**）、`third_party/F_Slate-Tool`（**Ark → F Slate**）、`third_party/HDRI-Bloom-Light-Extract`（**Ark → HDRI Bloom Extract**）、`third_party/Shadow-MultiLight`（**Ark → Shadow MultiLight**）、`third_party/Slap-Comp-Template`（灯光 Slap Comp 模板；入口 **Ark → Slap Comp Template**）、`third_party/aov_contactsheet`（Ravi Motwani 的 AOV Contactsheet；入口 **Ark → AOV Contactsheet**）。
 
 ### HDRI Template Loader（2026-12-02）
 
@@ -90,6 +90,77 @@ set NUKE_PATH=D:\software_dev\ark_nuke
 ```
 
 成功时输出以 `HDRI_GUI_OK` 结尾，进程会自己退出。
+
+### HDRI Sun Extract（2026-12-03）
+
+来源：<https://www.nukepedia.com/gizmos/image/hdrisunextract>（由 `D:\111\HDRI-Sun-Extract-main` 并入）。作者 Pramod Gurugari，版本 1.0，脚本头为 Nuke 15.1 v4。
+
+- 目录 `third_party/HDRI-Sun-Extract/`。`HDRIsunExtract.gizmo` 由 `init.py` 自动 `pluginAddPath`。
+- 入口是 **Ark → HDRI Sun Extract**，并同步到 **Nodes → Ark**（另有短名 `HDRIsunExtract` 供 Tab 搜索）。
+- 演示文件 `stops.gif`、`sun_extract.mp4` 未拷入；上游 README 已链接 GitHub 上的副本。
+
+本机 Nuke 16.0v7 验证：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" -t D:\software_dev\ark_nuke\tests\probe_hdri_sun_extract.py
+```
+
+需要本工具包已在插件路径上（`install_nuke.cmd`，或仅设置 `NUKE_PATH`）。成功时输出以 `SUN_EXTRACT_OK` 结尾。GUI 下菜单和建节点另跑：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" D:\software_dev\ark_nuke\tests\probe_hdri_sun_extract_gui.py
+```
+
+成功时输出以 `SUN_EXTRACT_GUI_OK` 结尾，进程会自己退出。
+
+### F Slate、HDRI Bloom Extract、Shadow MultiLight（2026-12-03）
+
+分别由 `D:\111\F_Slate-Tool-main`、`D:\111\HDRI-Bloom-Light-Extract-main`、`D:\111\Shadow-MultiLight-main` 并入。作者都是 Pramod Gurugari，脚本头为 Nuke 15.1 v4。F Slate 与 Shadow MultiLight 带 Apache-2.0 `LICENSE`。
+
+- `third_party/F_Slate-Tool/F_slate.gizmo`，入口 **Ark → F Slate**，Tab 别名 `F_slate`。
+- `third_party/HDRI-Bloom-Light-Extract/HDRIBloomExtract.gizmo`，入口 **Ark → HDRI Bloom Extract**，Tab 别名 `HDRIBloomExtract`。上游把一个不接到 Output 的 Viewer 留在组里，并写了个人 NDI 名称。Nuke 16 终端模式无法创建 Viewer，所以 gizmo 和配套 txt 里都去掉了这个节点。
+- `third_party/Shadow-MultiLight/Shadow_MultiLight.gizmo`，入口 **Ark → Shadow MultiLight**，Tab 别名 `Shadow_MultiLight`。输入 0 接带多层阴影的 CG，输入 1 接底板。
+- 各目录下的演示 mp4，以及 Bloom 的 `HDRImapExplain.jpg`，未拷入。
+
+本机 Nuke 16.0v7 验证：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" -t D:\software_dev\ark_nuke\tests\probe_pramod_gizmos.py
+```
+
+需要本工具包已在插件路径上。成功时输出以 `PRAMOD_GIZMOS_OK` 结尾。GUI 下菜单和建节点另跑：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" D:\software_dev\ark_nuke\tests\probe_pramod_gizmos_gui.py
+```
+
+成功时输出以 `PRAMOD_GIZMOS_GUI_OK` 结尾，进程会自己退出。
+
+### Slap Comp Template（2026-12-03）
+
+来源：`D:\111\Slap-Comp-Template-main`（Apache-2.0）。作者 Pramod Gurugari，脚本头为 Nuke 15.1 v2。源目录里的两份 `LGT_Slap_Comp_Template.nk` 内容相同，只保留一份。
+
+- 目录 `third_party/Slap-Comp-Template/`。入口是 **Ark → Slap Comp Template**，并同步到 **Nodes → Ark**。
+- 上游菜单把脚本 `scriptOpen` 进当前会话，会清掉正在做的脚本。这里改成粘贴。`Pro_Tools` 默认关闭。
+- 三个 Write 保存的是旧 OCIO 显示名 `ACES`。Nuke 16 默认配置没有这个 display，粘贴前会改成当前默认 display/view。
+- `rm_AOV_Contactsheet` 来自 `third_party/aov_contactsheet/` 的 v1.0 gizmo，和模板里保存的旋钮一致。本机没有该 gizmo 时，两个同名节点才换成直通 Group。
+- 同一目录里的 v1.1 节点类名是 `AOV_Contactsheet`。入口是 **Ark → AOV Contactsheet**，以及 **Nodes → Other → AOVContactsheet**。
+
+演示 gif 未拷入。
+
+本机 Nuke 16.0v7 验证：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" -t D:\software_dev\ark_nuke\tests\probe_slap_comp_template.py
+```
+
+需要本工具包已在插件路径上。成功时输出以 `SLAP_COMP_OK` 结尾。GUI 下菜单和粘贴另跑：
+
+```bat
+"C:\Program Files\Nuke16.0v7\Nuke16.0.exe" D:\software_dev\ark_nuke\tests\probe_slap_comp_template_gui.py
+```
+
+成功时输出以 `SLAP_COMP_GUI_OK` 结尾，进程会自己退出。
 
 ## 从 nuke_plugins 导入（2026-11-01，再同步）
 

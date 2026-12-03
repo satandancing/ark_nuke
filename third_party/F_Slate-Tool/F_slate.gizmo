@@ -1,0 +1,767 @@
+#! C:/Program Files/Nuke15.1v4/nuke-15.1.4.dll -nx
+version 15.1 v4
+Gizmo {
+ tile_color 0x76a9ff
+ gl_color 0x7fff
+ note_font "Arial Bold"
+ note_font_size 12
+ addUserKnob {20 Field l Slate}
+ addUserKnob {26 ""}
+ addUserKnob {6 colorinfo_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {1 showname l "Show Name"}
+ showname "Show Name"
+ addUserKnob {26 ""}
+ addUserKnob {1 artist l Artist t "Enter Artist Name"}
+ artist XXXXX
+ addUserKnob {1 shotname l "Shot Name" t "Enter Shot name"}
+ shotname 01
+ addUserKnob {1 seqname l "Sequence Name"}
+ seqname HG
+ addUserKnob {1 shotdescp l "Shot Description"}
+ shotdescp N/A
+ addUserKnob {68 department l Department M {Lighting Lookdev Texturing Comp Prep Anim CFX Asset Tracking Edit DMP FX ""}}
+ addUserKnob {1 framerange l "Frame Range"}
+ framerange 1001-1045
+ addUserKnob {1 fps l FPS}
+ fps 24
+ addUserKnob {68 status l Status t "Grey render :- if you are rendering Grey\nSingle Frame :- Single Frame rending \nFL:- First and Last Frame\nFML:- First Middle and Last Frames\nPRIMARY FFR:- Low samples with full frame range\nFinal FML :- High samples with First mid and last \nFinal FFR:- High samples with full frame range\nTest Render:- debugging or troubleshooting\nRender Stats:-if you are taking render stats" M {"Grey render" "Single Frame" FL FML PRIMARY "Final FML" "Final FFR" "Test Render" "Render Stats" "" "" ""}}
+ status FML
+ addUserKnob {1 submission l "Submission Note"}
+ submission "key light color changed to warm"
+ addUserKnob {26 ""}
+ addUserKnob {41 firstFrame l "Thumbnail frame Hold" T Thumbnail_FrameHold.firstFrame}
+ addUserKnob {41 firstFrame_1 l "Slate Frame Hold" t "Default Slate Frame should be 1000" T Slate_FrameHold.firstFrame}
+ addUserKnob {26 ""}
+ addUserKnob {4 companylogotext l "Select Company Logo/Text" M {"Company Name" Logo "" ""}}
+ addUserKnob {41 file l "Add Logo" T CompanyLogo.file}
+ addUserKnob {1 companyname l "Company Name"}
+ companyname Company
+ addUserKnob {6 companynamecolor_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {18 companynamecolor l color}
+ companynamecolor {0.65 0.65 0.65}
+ addUserKnob {6 companynamecolor_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {26 ""}
+ addUserKnob {18 colorinfo l "Info Color"}
+ colorinfo {0.6499999762 0.6499999762 0.6499999762}
+ addUserKnob {6 colorinfo_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 infocolor_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {18 usercolor l "User Color" R 0 255}
+ usercolor {0.65 0.65 0.65}
+ addUserKnob {6 usercolor_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {6 usercolor1_panelDropped l "panel dropped state" -STARTLINE +HIDDEN}
+ addUserKnob {26 ""}
+ addUserKnob {32 refresh l "Time Refresh" +STARTLINE}
+ addUserKnob {26 ""}
+ addUserKnob {26 _1 l "" +STARTLINE T "Slate Template V1.0\n"}
+ addUserKnob {26 _2 l "" +STARTLINE T "Created BY Pramod.g\nhttps://pramod_pro.artstation.com/"}
+ addUserKnob {20 about l About}
+ addUserKnob {26 _3 l "" +STARTLINE T "All submitted media must include a slate frame matching the final delivery resolution,\n frame rate, and file format.\nThe slate must be placed at the head of the media (starting at frame 1) and must hold\n for 1000 frames.\nThe slate must include a thumbnail image \nof the shot for rapid visual identification\n during review.\nAll slate text, graphics, and UI elements \nmust remain fully within the final picture \narea (no overscan or cropped elements).\n\n\nThe slate functions as the starting section\n of the submission and is mandatory for\n all dailies, internal reviews, and \ndepartment handoffs.\nStandardized slate information enables \nfast QC, clear shot identification, and \nefficient feedback for Leads, Supervisors,\n and Production.\nSubmissions that do not conform to slate specifications may be rejected or flagged\n for resubmission."}
+}
+ Input {
+  inputs 0
+  name InputInput
+  label Input
+  xpos 58
+  ypos -268
+ }
+set N5e215c00 [stack 0]
+ Dot {
+  name Dot1
+  xpos -234
+  ypos -264
+ }
+ Read {
+  inputs 0
+  file_type exr
+  format "4096 2160 0 0 4096 2160 1 4K_DCP"
+  origset true
+  name CompanyLogo
+  xpos -81
+  ypos 430
+ }
+ Reformat {
+  name Reformat1
+  xpos -81
+  ypos 552
+ }
+ Transform {
+  translate {1716 622}
+  scale 0.15
+  center {2048 1080}
+  name Transform3
+  xpos -81
+  ypos 634
+ }
+ Crop {
+  box {3451 1533 4080.5 1872}
+  name Crop3
+  xpos -81
+  ypos 698
+ }
+ Dot {
+  name Dot7
+  xpos -47
+  ypos 832
+ }
+push $N5e215c00
+ Transform {
+  translate {-1228 62}
+  scale 0.38
+  center {2048 1080}
+  name Transform
+  xpos 58
+  ypos -90
+ }
+ Crop {
+  box {32 721.5 1610 1561}
+  name Crop
+  xpos 58
+  ypos -24
+ }
+ FrameHold {
+  firstFrame 1025
+  name Thumbnail_FrameHold
+  xpos 58
+  ypos 90
+ }
+ Dot {
+  name Dot2
+  xpos 92
+  ypos 283
+ }
+ ColorBars {
+  inputs 0
+  format {{{parent.slate_format}}}
+  name ColorBars2
+  xpos 637
+  ypos -374
+ }
+ Expression {
+  temp_name0 v
+  temp_expr0 int(x/width*11)/10
+  temp_name1 size
+  temp_expr1 "height  / 16"
+  expr0 y<height-size?v:r
+  expr1 y<height-size?v:g
+  expr2 y<height-size?v:b
+  expr3 1
+  name bw_chips1
+  xpos 637
+  ypos -302
+ }
+ Crop {
+  box {0 1890 4096 2160}
+  reformat true
+  crop false
+  name Crop_to_size1
+  xpos 637
+  ypos -276
+ }
+ Transform {
+  translate {0 1890}
+  center {2048 135}
+  name offset_height1
+  xpos 637
+  ypos -250
+ }
+ Transform {
+  translate {0 40}
+  rotate -180
+  scale {-1 1}
+  center {1995 2005}
+  name Transform2
+  xpos 637
+  ypos -224
+ }
+ Dot {
+  name Dot3
+  xpos 671
+  ypos -70
+ }
+ ColorBars {
+  inputs 0
+  format {{{parent.slate_format}}}
+  name ColorBars
+  xpos 533
+  ypos -375
+ }
+ Reformat {
+  name Reformat
+  xpos 533
+  ypos -303
+ }
+ Expression {
+  temp_name0 v
+  temp_expr0 int(x/width*11)/10
+  temp_name1 size
+  temp_expr1 "height  / 16"
+  expr0 y<height-size?v:r
+  expr1 y<height-size?v:g
+  expr2 y<height-size?v:b
+  expr3 1
+  name bw_chips
+  xpos 533
+  ypos -277
+ }
+ Crop {
+  box {0 1890 4096 2160}
+  reformat true
+  crop false
+  name Crop_to_size
+  xpos 533
+  ypos -251
+ }
+ Transform {
+  center {2048 135}
+  name offset_height
+  xpos 533
+  ypos -201
+ }
+ Dot {
+  name Dot10
+  xpos 465
+  ypos -197
+ }
+ Merge2 {
+  inputs 2
+  name Merge2
+  xpos 431
+  ypos -73
+ }
+ Crop {
+  box {0 0 4096 2160}
+  reformat true
+  crop false
+  name Crop1
+  xpos 431
+  ypos -36
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "         0                        .1                       .2                      .3                         .4                         .5                      .6                         .7                      .8                        .9                          11"
+  old_message {{32 32 32 32 32 32 32 32 32 48 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 49 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 50 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 51 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 52 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 53 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 54 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 55 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 56 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 57 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 49 49}
+    }
+  box {52.5 31.5 4087 92.5}
+  transforms {{0 2}
+    }
+  kern_values {{9 0}
+    }
+  cursor_position 267
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  global_font_scale 0.5
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{-1 124.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  name Text2
+  xpos 431
+  ypos 34
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "         0                        .1                       .2                      .3                         .4                         .5                      .6                         .7                      .8                        .9                         1"
+  old_message {{32 32 32 32 32 32 32 32 32 48 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 49 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 50 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 51 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 52 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 53 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 54 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 55 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 56 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 46 57 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 32 49}
+    }
+  box {34.5 2059.5 4075 2120.5}
+  transforms {{0 2}
+    }
+  kern_values {{9 0}
+    }
+  cursor_position 201
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  global_font_scale 0.5
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{-1 124.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  name Text3
+  xpos 431
+  ypos 93
+ }
+ Dot {
+  name Dot5
+  xpos 465
+  ypos 134
+ }
+ Constant {
+  inputs 0
+  channels rgb
+  color 0.02
+  name Constant1
+  xpos 263
+  ypos -223
+ }
+ Merge2 {
+  inputs 2
+  name Merge3
+  xpos 263
+  ypos 130
+ }
+ Dot {
+  name Dot6
+  xpos 297
+  ypos 170
+ }
+ Merge2 {
+  inputs 2
+  name Merge1
+  xpos 263
+  ypos 280
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value showname]"
+  old_message {{83 104 111 119 32 78 97 109 101}
+    }
+  old_expression_markers {{0 8}
+    }
+  box {32 1710.75 1628 1845}
+  xjustify center
+  yjustify center
+  transforms {{0 2}
+    }
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  global_font_scale 2
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color 0.65
+  name showname
+  xpos 263
+  ypos 365
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message " Artist :\nShot Name :\nSequence Name :\nShot Description :\nDepartment :\nFrame Range :\nFPS :\nStatus :\nDate :\nSubmission Note :\n\n\n"
+  old_message {{32 65 114 116 105 115 116 32 58 10 83 104 111 116 32 78 97 109 101 32 58 10 83 101 113 117 101 110 99 101 32 78 97 109 101 32 58 10 83 104 111 116 32 68 101 115 99 114 105 112 116 105 111 110 32 58 10 68 101 112 97 114 116 109 101 110 116 32 58 10 70 114 97 109 101 32 82 97 110 103 101 32 58 10 70 80 83 32 58 10 83 116 97 116 117 115 32 58 10 68 97 116 101 32 58 10 83 117 98 109 105 115 115 105 111 110 32 78 111 116 101 32 58 10 10 10}
+    }
+  box {1664.5 859.5 2519.5 1760.5}
+  xjustify right
+  transforms {{0 2}
+    }
+  cursor_position 89
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{colorinfo} {colorinfo} {colorinfo} 1}
+  name Text1
+  xpos 263
+  ypos 396
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value artist]"
+  old_message {{88 88 88 88 88}
+    }
+  old_expression_markers {{0 4}
+    }
+  box {2524.125 1640.75 3426 1769.25}
+  transforms {{0 2}
+    }
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name Artist
+  xpos 263
+  ypos 426
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value shotname]"
+  old_message {{48 49}
+    }
+  old_expression_markers {{0 1}
+    }
+  box {2530.25 1528.75 4054 1641.25}
+  transforms {{0 2}
+    }
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name shotname
+  xpos 263
+  ypos 450
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value seqname]"
+  old_message {{72 71}
+    }
+  old_expression_markers {{0 1}
+    }
+  box {2534.25 1406.75 4050 1519.25}
+  transforms {{0 2}
+    }
+  cursor_position 14
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name seqname
+  xpos 263
+  ypos 474
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value shotdescp]"
+  old_message {{78 47 65}
+    }
+  old_expression_markers {{0 2}
+    }
+  box {2535.25 1287.75 4060 1400.25}
+  transforms {{0 2}
+    }
+  cursor_position 16
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name shot_descp
+  xpos 263
+  ypos 500
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value department]"
+  old_message {{76 105 103 104 116 105 110 103}
+    }
+  old_expression_markers {{0 7}
+    }
+  box {2532.25 1167.75 3964 1280.25}
+  transforms {{0 2}
+    }
+  cursor_position 17
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name department
+  xpos 263
+  ypos 522
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value framerange]"
+  old_message {{49 48 48 49 45 49 48 52 53}
+    }
+  old_expression_markers {{0 8}
+    }
+  box {2533.25 1045.75 4002 1158.25}
+  transforms {{0 2}
+    }
+  cursor_position 17
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name frame_range
+  xpos 263
+  ypos 546
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value fps]"
+  old_message {{50 52}
+    }
+  old_expression_markers {{0 1}
+    }
+  box {2546.25 931.75 4052 1044.25}
+  transforms {{0 2}
+    }
+  cursor_position 10
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name FPS
+  xpos 263
+  ypos 570
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value status]"
+  old_message {{70 77 76}
+    }
+  old_expression_markers {{0 2}
+    }
+  box {2545.25 809.75 4070 922.25}
+  transforms {{0 2}
+    }
+  cursor_position 13
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name status
+  xpos 263
+  ypos 594
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[clock format \[clock seconds] -format \"%d/%m/%y - %H:%M.%S\"]"
+  old_message {{50 55 47 48 49 47 50 54 32 45 32 49 56 58 51 55 46 50 57}
+    }
+  old_expression_markers {{0 18}
+    }
+  box {2531.625 664 4046 793.28125}
+  transforms {{0 2}
+    }
+  cursor_position 60
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name date
+  xpos 263
+  ypos 626
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value submission]"
+  old_message {{107 101 121 32 108 105 103 104 116 32 99 111 108 111 114 32 99 104 97 110 103 101 100 32 116 111 32 119 97 114 109}
+    }
+  old_expression_markers {{0 30}
+    }
+  box {2527.625 290.875 4080 653.125}
+  transforms {{0 2}
+    }
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  global_font_scale 0.6
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{usercolor} {usercolor} {usercolor} 1}
+  name submission
+  xpos 263
+  ypos 668
+ }
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value root.name]"
+  old_message {{67 58 47 85 115 101 114 115 47 112 114 97 109 111 100 103 47 68 101 115 107 116 111 112 47 115 108 97 116 101 95 115 116 97 116 115 47 115 108 97 116 101 95 115 116 97 116 115 47 115 108 97 116 101 95 84 101 109 112 108 97 116 101 95 86 48 48 49 46 110 107}
+    }
+  old_expression_markers {{0 70}
+    }
+  box {71.40625 513.9375 1552.59375 690.0625}
+  transforms {{0 2}
+    }
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  global_font_scale 0.3
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  enable_background true
+  name filename
+  xpos 263
+  ypos 783
+ }
+set N38b49000 [stack 0]
+ Dot {
+  name Dot8
+  xpos 107
+  ypos 787
+ }
+ Merge2 {
+  inputs 2
+  name Merge4
+  xpos 73
+  ypos 829
+ }
+ Dot {
+  name Dot9
+  xpos 107
+  ypos 875
+ }
+push $N38b49000
+ Text2 {
+  font_size_toolbar 100
+  font_width_toolbar 100
+  font_height_toolbar 100
+  message "\[value companyname]"
+  old_message {{67 111 109 112 97 110 121}
+    }
+  old_expression_markers {{0 6}
+    }
+  box {3366.765625 1693 4061.234375 1887}
+  xjustify right
+  yjustify center
+  transforms {{0 2}
+    }
+  cursor_position 19
+  font {{ Arial : Regular : arial.ttf : 0 }}
+  global_font_scale 1.5
+  leading 0.2
+  center {2048 1080}
+  cursor_initialised true
+  autofit_bbox false
+  initial_cursor_position {{2023 1638.5}
+    }
+  group_animations {{0} imported: 0 selected: items: "root transform/"}
+  animation_layers {{1 11 2048 1080 0 0 1 1 0 0 0 0}
+    }
+  color {{companynamecolor} {companynamecolor} {companynamecolor} {companynamecolor}}
+  shadow_opacity 1
+  shadow_angle 346
+  shadow_distance 8.6
+  shadow_softness 3.5
+  shadow_size 5
+  name companyname
+  xpos 263
+  ypos 828
+ }
+ Switch {
+  inputs 2
+  which {{companylogotext}}
+  name Switch1
+  xpos 263
+  ypos 871
+ }
+ AppendClip {
+  firstFrame 1000
+  meta_from_first false
+  time ""
+  name Slate_FrameHold
+  xpos 263
+  ypos 980
+ }
+ Switch {
+  inputs 2
+  which {{curve x1000 0 1}}
+  name Switch2
+  xpos -268
+  ypos 980
+ }
+ Output {
+  name Output1
+  xpos -268
+  ypos 1141
+ }
+end_group

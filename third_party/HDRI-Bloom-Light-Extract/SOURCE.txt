@@ -1,0 +1,19 @@
+name: HDRI Bloom Light Extract
+version: 1.0
+author: Pramod Gurugari (Pramod.g)
+nukepedia: http://www.nukepedia.com/gizmos/image/hdribloomextract
+local_dir: D:\111\HDRI-Bloom-Light-Extract-main
+imported: 2026-12-03
+nuke_verified: 16.0v7
+files:
+- HDRIBloomExtract.gizmo
+- HdriBloomLightExtract.txt
+- HDRIsunExtract.txt
+- README.md
+- Capture1.JPG
+notes:
+- Gizmo class name is HDRIBloomExtract (Nuke 15.1 v4 script).
+- Ark menu and Nodes toolbar create the node. Tab alias is HDRIBloomExtract.
+- The shipped group contained a Viewer that does not connect to Output, named with a personal NDI sender. That Viewer is removed from the gizmo and the txt copy so Nuke 16 terminal mode can create the node.
+- HDRIsunExtract.txt is the upstream companion group script. The live Sun Extract gizmo stays in third_party/HDRI-Sun-Extract.
+- Demo videos and HDRImapExplain.jpg were not copied.

@@ -36,6 +36,10 @@ for _sub in _PYTHON_PLUGIN_SUBPATHS:
 # Also mounts the third_party root so loose modules (e.g. dDot.py) import.
 # HDRI-Template-Loader pastes HDRI_Template.nk. mmColorTarget.gizmo and its
 # colorspace json live in third_party/mmColorTarget so both are on pluginPath.
+# HDRI-Sun-Extract provides HDRIsunExtract.gizmo on the same plugin path.
+# F_Slate-Tool, HDRI-Bloom-Light-Extract, and Shadow-MultiLight are gizmos too.
+# Slap-Comp-Template pastes LGT_Slap_Comp_Template.nk from its own folder.
+# aov_contactsheet provides AOV_Contactsheet.gizmo and rm_AOV_Contactsheet.gizmo.
 # ---------------------------------------------------------------------------
 _THIRD_PARTY_ROOT = os.path.join(_ROOT.replace("/", os.sep), "third_party")
 _THIRD_PARTY_SUBDIRS = ("gizmos", "python", "icons", "nk_files", "images")

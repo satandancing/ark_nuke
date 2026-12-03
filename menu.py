@@ -262,6 +262,44 @@ def _hdri_template_loader_run():
 
 m.addCommand("HDRI Template Loader", _hdri_template_loader_run)
 
+
+def _hdri_sun_extract_create():
+    try:
+        nuke.createNode("HDRIsunExtract")
+    except Exception as exc:
+        nuke.message("[Ark] HDRI Sun Extract failed: %s" % exc)
+
+
+m.addCommand("HDRI Sun Extract", _hdri_sun_extract_create)
+
+
+def _ark_create_gizmo(class_name, label):
+    try:
+        nuke.createNode(class_name)
+    except Exception as exc:
+        nuke.message("[Ark] %s failed: %s" % (label, exc))
+
+
+m.addCommand("F Slate", lambda: _ark_create_gizmo("F_slate", "F Slate"))
+m.addCommand("HDRI Bloom Extract", lambda: _ark_create_gizmo("HDRIBloomExtract", "HDRI Bloom Extract"))
+m.addCommand("Shadow MultiLight", lambda: _ark_create_gizmo("Shadow_MultiLight", "Shadow MultiLight"))
+
+
+def _slap_comp_template_run():
+    try:
+        import slap_comp_template
+    except Exception as exc:
+        nuke.message("[Ark] Slap Comp import failed: %s" % exc)
+        return
+    try:
+        slap_comp_template.paste_template()
+    except Exception as exc:
+        nuke.message("[Ark] Slap Comp error: %s" % exc)
+
+
+m.addCommand("Slap Comp Template", _slap_comp_template_run)
+m.addCommand("AOV Contactsheet", lambda: _ark_create_gizmo("AOV_Contactsheet", "AOV Contactsheet"))
+
 dd = m.addMenu("dDot")
 dd.addCommand("Import dDot module", _ddot_import)
 dd.addCommand("dDotParent", lambda: _ddot_call("dDotParent"))
@@ -466,6 +504,26 @@ _ark_toolbar.addCommand(
     "HDRI Template Loader",
     "import hdri_template_loader; hdri_template_loader.launch_hdri_loader()",
 )
+_ark_toolbar.addCommand(
+    "HDRI Sun Extract",
+    "nuke.createNode('HDRIsunExtract')",
+)
+_ark_toolbar.addCommand(
+    "HDRIsunExtract",
+    "nuke.createNode('HDRIsunExtract')",
+)
+_ark_toolbar.addCommand("F Slate", "nuke.createNode('F_slate')")
+_ark_toolbar.addCommand("F_slate", "nuke.createNode('F_slate')")
+_ark_toolbar.addCommand("HDRI Bloom Extract", "nuke.createNode('HDRIBloomExtract')")
+_ark_toolbar.addCommand("HDRIBloomExtract", "nuke.createNode('HDRIBloomExtract')")
+_ark_toolbar.addCommand("Shadow MultiLight", "nuke.createNode('Shadow_MultiLight')")
+_ark_toolbar.addCommand("Shadow_MultiLight", "nuke.createNode('Shadow_MultiLight')")
+_ark_toolbar.addCommand(
+    "Slap Comp Template",
+    "import slap_comp_template; slap_comp_template.paste_template()",
+)
+_ark_toolbar.addCommand("AOV Contactsheet", "nuke.createNode('AOV_Contactsheet')")
+_ark_toolbar.addCommand("AOV_Contactsheet", "nuke.createNode('AOV_Contactsheet')")
 
 _nodes_edit = _ark_toolbar.addMenu("编辑")
 _nodes_tools = _ark_toolbar.addMenu("工具")
@@ -549,6 +607,6 @@ if os.path.isdir(_TOOLSETS_ROOT):
 _nk_summary = ", ".join("%s=%s" % (k, _nk_counts[k]) for k in sorted(_nk_counts)) or "none"
 _tab_total = len(_TAB_EDIT_COMMANDS) + 4 + len(_TAB_TOOLS_COMMANDS) + len(_TAB_ALIASES)
 print(
-    "[Ark] Nodes toolbar menu registered | gizmos=%s | toolsets=%s | nk_counts={%s} | tab_edit=%d | hdri_template_loader=1"
+    "[Ark] Nodes toolbar menu registered | gizmos=%s | toolsets=%s | nk_counts={%s} | tab_edit=%d | hdri_template_loader=1 | hdri_sun_extract=1 | f_slate=1 | hdri_bloom=1 | shadow_multilight=1 | slap_comp=1 | aov_contactsheet=1"
     % (_GIZMO_ROOT, _TOOLSETS_ROOT, _nk_summary, _tab_total)
 )
